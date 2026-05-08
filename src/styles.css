@@ -1,1 +1,60 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary: #6C5DD3;
+    --primary-hover: #5b4ec2;
+    --primary-light: #9F91FF;
+    --bg-dark: #0B0B0C;
+    --bg-card: #151518;
+    --text-main: #FFFFFF;
+    --text-secondary: #94949E;
+    --border: rgba(255, 255, 255, 0.08);
+    --glass: rgba(21, 21, 24, 0.8);
+    --success: #00C58E;
+    --error: #FF4D4D;
+    --accent-glow: radial-gradient(circle at 50% -20%, rgba(108, 93, 211, 0.15) 0%, transparent 70%);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-dark);
+    background-image: var(--accent-glow);
+    background-attachment: fixed;
+    color: var(--text-main);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}

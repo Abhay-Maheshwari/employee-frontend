@@ -1,0 +1,50 @@
+<div class="container">
+    <div class="form-wrapper">
+        <h2>{{ isEditMode ? 'Edit Employee' : 'Add New Employee' }}</h2>
+
+        <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+            <div class="form-group">
+                <label for="firstName">First Name</label>
+                <input type="text" id="firstName" formControlName="firstName"
+                    [class.invalid]="employeeForm.get('firstName')?.invalid && employeeForm.get('firstName')?.touched">
+                @if (employeeForm.get('firstName')?.invalid && employeeForm.get('firstName')?.touched) {
+                <div class="error-message">First name is required</div>
+                }
+            </div>
+
+            <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <input type="text" id="lastName" formControlName="lastName"
+                    [class.invalid]="employeeForm.get('lastName')?.invalid && employeeForm.get('lastName')?.touched">
+                @if (employeeForm.get('lastName')?.invalid && employeeForm.get('lastName')?.touched) {
+                <div class="error-message">Last name is required</div>
+                }
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" formControlName="email"
+                    [class.invalid]="employeeForm.get('email')?.invalid && employeeForm.get('email')?.touched">
+                @if (employeeForm.get('email')?.invalid && employeeForm.get('email')?.touched) {
+                <div class="error-message">Valid email is required</div>
+                }
+            </div>
+
+            <div class="form-group">
+                <label for="department">Department</label>
+                <input type="text" id="department" formControlName="department"
+                    [class.invalid]="employeeForm.get('department')?.invalid && employeeForm.get('department')?.touched">
+                @if (employeeForm.get('department')?.invalid && employeeForm.get('department')?.touched) {
+                <div class="error-message">Department is required</div>
+                }
+            </div>
+
+            <div class="form-actions">
+                <button type="button" routerLink="/" class="btn btn-secondary">Cancel</button>
+                <button type="submit" [disabled]="employeeForm.invalid" class="btn btn-primary">
+                    {{ isEditMode ? 'Update' : 'Create' }}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
